@@ -1,0 +1,25 @@
+@startuml
+class MusicStore {
+  +main(args: String[])
+}
+
+class Guitar {
+  -brand: String
+  +play()
+}
+
+class Strings {
+  +vibrate()
+}
+
+class Store {
+  -guitar: Guitar
+  +addInstrument(g: Guitar)
+  +perform(g: Guitar)
+}
+
+MusicStore ..> Store : використовує
+MusicStore ..> Guitar : використовує
+Store o-- Guitar : агрегація
+Guitar *-- Strings : композиція
+@enduml
